@@ -1,33 +1,20 @@
 public class Solution {
     public int[] ProductExceptSelf(int[] nums) {
         int n = nums.Length;
-        int[] result = new int[n];
-        int product = 1, zeroCount = 0;
-        foreach(int num in nums)
+        int[] output = new int[n];
+        int prefix = 1;
+        output[0] = 1;
+        for(int i=1; i<n; i++)
         {
-            if(num != 0)
-            {
-                product *= num;
-            }
-            else
-            {
-                zeroCount++;
-            }
+            prefix *= nums[i-1]; 
+            output[i] = prefix;
         }
-        if(zeroCount > 1){
-            return new int[n];
-        }
-        for(int i=0; i<n; i++)
+        int suffix = 1;
+        for(int i=n-2; i>=0; i--)
         {
-            if(zeroCount > 0)
-            {
-                result[i] = (nums[i] == 0) ? product : 0;
-            }
-            else
-            {
-                result[i] = product / nums[i];
-            }
+            suffix *= nums[i+1];
+            output[i] = output[i] * suffix;
         }
-        return result;
+        return output;
     }
 }
