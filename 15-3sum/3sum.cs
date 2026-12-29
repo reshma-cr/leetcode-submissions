@@ -1,25 +1,32 @@
 public class Solution {
     public IList<IList<int>> ThreeSum(int[] nums) {
         IList<IList<int>> output = new List<IList<int>>();
-        HashSet<string> strSet = new HashSet<string>();
-        int n=nums.Length;
+        int n = nums.Length;
+        Array.Sort(nums);
         for(int i=0; i<n; i++)
         {
-            HashSet<int> set = new HashSet<int>();
-            for(int j=i+1; j<n; j++)
+            if(i>0 && nums[i] == nums[i-1]) continue;
+            int j=i+1, k=n-1;
+            while(j<k)
             {
-                int numK = -(nums[i] + nums[j]);
-                if(set.Contains(numK))
+                int sum = nums[i] + nums[j] + nums[k];
+                if(sum < 0)
                 {
-                    var tempList = new List<int>{nums[i], nums[j], numK};
-                    tempList.Sort();
-                    string tempStr = String.Join(',', tempList);
-                    if(!strSet.Contains(tempStr)){
-                        strSet.Add(tempStr);
-                        output.Add(tempList);
-                    }
+                    j++;
                 }
-                set.Add(nums[j]);
+                else if(sum > 0)
+                {
+                    k--;
+                }
+                else
+                {
+                    var tempList = new List<int>{nums[i], nums[j], nums[k]};
+                    output.Add(tempList);
+                    j++;
+                    k--;
+                    while(j<k && nums[j] == nums[j-1]) j++;
+                    while(j<k && nums[k] == nums[k+1]) k--;
+                }
             }
         }
         return output;
