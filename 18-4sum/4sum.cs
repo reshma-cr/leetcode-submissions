@@ -1,27 +1,30 @@
 public class Solution {
     public IList<IList<int>> FourSum(int[] nums, int target) {
         IList<IList<int>> output = new List<IList<int>>();
-        HashSet<string> strSet = new HashSet<string>();
+        Array.Sort(nums);
         int n = nums.Length;
         for(int i=0; i<n; i++)
         {
+            if(i>0 && nums[i] == nums[i-1]) continue;
             for(int j=i+1; j<n; j++)
             {
-                HashSet<long> set = new HashSet<long>();
-                for(int k=j+1; k<n; k++)
+                if(j != (i+1) && nums[j] == nums[j-1]) continue;
+                int k=j+1, l=n-1;
+                while(k<l)
                 {
-                    long num = target - ((long)nums[i] + nums[j] + nums[k]);
-                    if(set.Contains(num))
+                    long sum = (long)nums[i] + nums[j] + nums[k] + nums[l];
+                    if(sum == target)
                     {
-                        var tempList = new List<int>{nums[i], nums[j], nums[k], (int)num};
-                        tempList.Sort();
-                        string tempStr = String.Join(",", tempList);
-                        if(!strSet.Contains(tempStr)){
-                            output.Add(tempList);
-                            strSet.Add(tempStr);
-                        }
+                        var tempList = new List<int>{nums[i], nums[j], nums[k], nums[l]};
+                        output.Add(tempList);
+                        k++;
+                        l--;
+
+                        while(k<l && nums[k] == nums[k-1]) k++;
+                        while(k<l && nums[l] == nums[l+1]) l--;
                     }
-                    set.Add(nums[k]);
+                    else if(sum < target) k++;
+                    else l--;
                 }
             }
         }
